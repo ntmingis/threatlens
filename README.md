@@ -71,8 +71,10 @@ Keep it bound to `127.0.0.1`: v0.1 has no authentication.
 
 ## Running with Docker
 
-`Dockerfile` and `docker-compose.yml` are provided (non-root user, read-only root, all capabilities dropped,
-loopback-only port) but were **not built or tested** during v0.1 development.
+`Dockerfile` and `docker-compose.yml` are provided (non-root `uid 10001`, read-only root filesystem, all capabilities
+dropped, loopback-only port, optional `.env`, and `/data` pre-owned by `uid 10001` for fresh Docker named volumes; if
+replacing `threatlens-data` with a host bind mount, grant write access to `10001:10001`). Container builds were
+**not runtime-tested** during v0.1 development.
 
 ## Running tests
 
