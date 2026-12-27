@@ -5,7 +5,9 @@ services:
     build: .
     ports:
       - "127.0.0.1:8000:8000"      # loopback only; put an authenticating proxy in front for any wider use
-    env_file: [.env]
+    env_file:
+      - path: .env
+        required: false
     environment:
       THREATLENS_CLAMAV_DB: /clamav-db
     read_only: true

@@ -72,7 +72,8 @@ Keep it bound to `127.0.0.1`: v0.1 has no authentication.
 ## Running with Docker
 
 `Dockerfile` and `docker-compose.yml` are provided (non-root user, read-only root, all capabilities dropped,
-loopback-only port) but were **not built or tested** during v0.1 development.
+loopback-only port, optional `.env`), but were **not built or tested** during v0.1 development. If you replace the
+`threatlens-data` volume with a host folder, make it writable by UID `10001`.
 
 ## Running tests
 
